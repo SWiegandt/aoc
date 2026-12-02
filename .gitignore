@@ -9,3 +9,4 @@ inputs/
 .clj-kondo
 .lsp
 .cpcache
+.expert
