@@ -1,25 +1,32 @@
 defmodule Day2 do
-  @cycle String.to_charlist("roygbv") |> Enum.with_index() |> Enum.into(%{})
+  @cycle "roygbv" |> String.graphemes() |> Enum.with_index() |> Enum.into(%{})
+  @spec cycle() :: map()
+  defp cycle, do: @cycle
 
-  @spec cycle_distance(char(), char()) :: integer()
+  @spec process_input(binary()) :: [String.grapheme()]
+  defp process_input(input) do
+    input |> String.trim() |> String.graphemes()
+  end
+
+  @spec cycle_distance(String.grapheme(), String.grapheme()) :: integer()
   defp cycle_distance(a, b) do
-    Integer.mod(@cycle[b] - @cycle[a] - 1, 6) + 1
+    Integer.mod(cycle()[b] - cycle()[a] - 1, 6) + 1
   end
 
   @spec one(String.t()) :: integer()
   def one(input) do
     input
-    |> String.trim()
-    |> String.to_charlist()
-    |> Enum.reduce({0, ?r}, fn c, {sum, current} -> {sum + cycle_distance(current, c), c} end)
+    |> process_input()
+    |> Enum.reduce({0, "r"}, fn c, {sum, current} -> {sum + cycle_distance(current, c), c} end)
     |> elem(0)
   end
 
   @spec two(String.t()) :: integer()
   def two(input) do
-    input = input |> String.trim() |> String.to_charlist()
+    input = process_input(input)
 
-    Enum.reduce(0..(length(input) - 1), {0, ?r, input}, fn _, {sum, current, rest} ->
+    0..(length(input) - 1)
+    |> Enum.reduce({0, "r", input}, fn _, {sum, current, rest} ->
       next_char =
         rest
         |> Enum.uniq()
