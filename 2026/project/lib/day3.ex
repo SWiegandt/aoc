@@ -16,27 +16,23 @@ defmodule Day3 do
 
   @spec count_squares(list(), integer(), integer(), integer()) :: integer()
   defp count_squares(map, y, x, rotation \\ 0) do
-    Enum.map(map, fn
-      {y_, x_} when y_ == y + rotation and x_ > x ->
-        if Enum.member?(map, {y + (x_ - x), x - rotation}) and
-             Enum.member?(map, {y + (x_ - x) + rotation, x_ - rotation}) do
-          1
-        else
-          0
-        end
-
-      _ ->
-        0
-    end)
+    for {y_, x_} <- map,
+        y_ == y + rotation,
+        x_ > x,
+        Enum.member?(map, {y + (x_ - x), x - rotation}),
+        Enum.member?(map, {y + (x_ - x) + rotation, x_ - rotation}),
+        reduce: 0 do
+      acc -> acc + 1
+    end
   end
 
   @spec one(String.t()) :: integer()
   def one(input) do
     map = make_map(input)
 
-    map
-    |> Enum.flat_map(fn {y, x} -> count_squares(map, y, x) end)
-    |> Enum.sum()
+    for {y, x} <- map, reduce: 0 do
+      acc -> acc + count_squares(map, y, x)
+    end
   end
 
   @spec two(String.t()) :: integer()
@@ -44,11 +40,9 @@ defmodule Day3 do
     map = make_map(input)
     map_size = input |> String.trim() |> String.count("\n")
 
-    map
-    |> Enum.flat_map(fn {y, x} ->
-      Enum.flat_map(0..map_size, &count_squares(map, y, x, &1))
-    end)
-    |> Enum.sum()
+    for {y, x} <- map, rotation <- 0..map_size, reduce: 0 do
+      acc -> acc + count_squares(map, y, x, rotation)
+    end
   end
 
   def main() do
