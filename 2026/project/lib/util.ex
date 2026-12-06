@@ -9,9 +9,9 @@ defmodule Util do
     Stream.iterate(start, &(&1 + 1))
   end
 
-  @spec heads(list(t)) :: list(list(t)) when t: var
-  def heads(xs) do
-    1..length(xs) |> Enum.map(&Enum.take(xs, &1))
+  @spec forever(term(), fun()) :: term()
+  def forever(acc, fun) do
+    Enum.reduce_while(naturals(), acc, fun)
   end
 end
 
