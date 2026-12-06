@@ -31,7 +31,7 @@ defmodule Day6 do
 
   @spec distance(map(), integer(), integer()) :: integer()
   defp distance(graph, p, q) do
-    unchecked = graph |> Enum.map(&elem(&1, 0)) |> MapSet.new() |> MapSet.delete(p)
+    unchecked = graph |> MapSet.new(&elem(&1, 0)) |> MapSet.delete(p)
 
     Util.forever({0, MapSet.new([p]), unchecked}, fn {distance, next, unchecked} ->
       if Enum.member?(next, q) do
