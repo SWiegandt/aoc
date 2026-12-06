@@ -33,7 +33,7 @@ defmodule Day6 do
   defp distance(graph, p, q) do
     unchecked = graph |> Enum.map(&elem(&1, 0)) |> MapSet.new() |> MapSet.delete(p)
 
-    Util.forever({0, MapSet.new([p]), unchecked}, fn _, {distance, next, unchecked} ->
+    Util.forever({0, MapSet.new([p]), unchecked}, fn {distance, next, unchecked} ->
       if Enum.member?(next, q) do
         {:halt, {distance, next, unchecked}}
       else
@@ -76,7 +76,7 @@ defmodule Day6 do
 
   @spec one(String.t()) :: integer()
   def one(input) do
-    Util.forever(input |> create_graph(), fn _, acc ->
+    Util.forever(input |> create_graph(), fn acc ->
       edge_nodes =
         Enum.filter(acc, fn {_, conns} -> MapSet.size(conns) < 4 end) |> Enum.map(&elem(&1, 0))
 
@@ -95,7 +95,7 @@ defmodule Day6 do
     graph = input |> create_graph()
     known = %{1 => p1, 2 => p2, 3 => p3}
 
-    Util.forever(known, fn _, known ->
+    Util.forever(known, fn known ->
       {:ok, node, location} =
         graph
         |> Stream.map(fn {node, _} -> find_location(graph, node, known) end)

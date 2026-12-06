@@ -11,7 +11,7 @@ defmodule Util do
 
   @spec forever(term(), fun()) :: term()
   def forever(acc, fun) do
-    Enum.reduce_while(naturals(), acc, fun)
+    Enum.reduce_while(naturals(), acc, fn _, x -> fun.(x) end)
   end
 end
 
